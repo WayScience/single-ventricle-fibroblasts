@@ -28,7 +28,7 @@ Pre-commit checks will automatically run as part of opening this pull request an
 
 Please ensure that all boxes are checked before indicating that this pull request is ready for review.
 
-- [ ] I have read and followed the [CONTRIBUTING.md](CONTRIBUTING.md) guidelines.
+- [ ] I have read and followed the [CONTRIBUTING.md](https://github.com/WayScience/single-ventricle-fibroblasts/blob/main/CONTRIBUTING.md) guidelines.
 - [ ] I have searched for existing content to ensure this is not a duplicate.
 - [ ] I have performed a self-review of these additions (including spelling, grammar, and related).
 - [ ] These changes pass all pre-commit checks.

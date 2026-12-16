@@ -255,7 +255,8 @@ Example: `hs/b8b3f293-3650-47e3-aafb-8f6444d0facc/images/r08c04/`.
   Was a vehicle used in the starvation medium?
   Matters for: plate scaling and comparing pilot plates with later treated plates.
 - **Missing wells.**
-  Two preparations have 6 replicate wells per density instead of 8 (16 blank wells in total).
+  Two preparations are each missing one of the four densities (one at 750 and one at 1,500 cells per well).
+  Every other preparation and density has 8 replicate wells, and the missing conditions leave 16 blank wells in total.
   Is this intended, for example from limited cell numbers?
   Matters for: replicate counts per condition.
 - **Protocol followed.**

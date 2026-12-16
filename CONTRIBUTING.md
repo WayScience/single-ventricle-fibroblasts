@@ -8,7 +8,7 @@ If you are stuck, please feel free to ask any questions or ask for help.
 
 ## Code of conduct
 
-This project is governed by our [code of conduct](code_of_conduct.md). By participating, you are expected to uphold this code.
+This project is governed by our [code of conduct](CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code.
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to community leaders responsible for enforcement.
 Please open a [new security advisory notice](https://github.com/WayScience/single-ventricle-fibroblasts/security/advisories/new) (using defaults or "n/a" where unable to fill in the form) to privately notify us of any incidents of this nature.
@@ -107,23 +107,19 @@ Release git tags are automatically applied through [GitHub Releases](https://doc
 1. On merging the pull request for the release, a [GitHub Actions workflow](https://docs.github.com/en/actions/using-workflows) defined in `draft-release.yml` leveraging [`release-drafter`](https://github.com/release-drafter/release-drafter) will draft a release for maintainers.
 1. The draft GitHub release will include a version tag based on the GitHub PR label applied and `release-drafter`.
 1. Make modifications as necessary to the draft GitHub release, then publish the release (the draft release does not normally need additional modifications).
-1. On publishing the release, another GitHub Actions workflow defined in `publish-pypi.yml` will run to build and deploy the Python package to PyPI (utilizing the earlier modified `pyproject.toml` semantic version reference for labeling the release).
+1. Publishing the release creates the version tag, which `setuptools-scm` uses as the package version.
+   This repository has no PyPI publishing workflow, so the package is not uploaded to PyPI automatically.
 
 ## Documentation
 
 Documentation for this project is published using [Sphinx](https://www.sphinx-doc.org) with markdown and Jupyter notebook file compatibility provided by [myst-parser](https://myst-parser.readthedocs.io/en/latest/) and [myst-nb](https://myst-nb.readthedocs.io/en/latest/) to create a "documentation website" (also known as "docsite").
 The docsite is hosted through [GitHub Pages](https://pages.github.com/) and deployed through automated [GitHub Actions](https://docs.github.com/en/actions) jobs which trigger on pushes to the main branch or the publishing of a new release on GitHub.
-Documentation is versioned as outlined earlier sections covering versioning details to help ensure users are able to understand each release independently of one another.
 
 It can sometimes be useful to test documentation builds locally before proposing changes within a pull request.
 See below for some examples of how to build documentation locally.
 
 ```shell
-# build single-version sphinx documentation
+# build sphinx documentation
 # (useful for troubleshooting potential issues)
-uv run sphinx-build docs/src docs/build
-
-# build multi-version sphinx documentation
-# (used in production)
-uv run sphinx-multiversion docs/src docs/build
+uv run --group docs sphinx-build docs/src docs/build
 ```

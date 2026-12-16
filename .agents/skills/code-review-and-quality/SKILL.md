@@ -1,6 +1,7 @@
-______________________________________________________________________
-
-## name: code-review-and-quality description: Runs a multi-axis quality review before merge. Use after implementation and before considering work complete.
+---
+name: "code-review-and-quality"
+description: "Runs a multi-axis quality review before merge. Use after implementation and before considering work complete."
+---
 
 # Code Review and Quality
 
@@ -43,4 +44,4 @@ Code must not contain local paths that only work on one machine. Every path is r
 
 - `uv run --frozen pytest`
 - `pre-commit run --all-files`
-- `git grep -n -I -E '(/Users/|/home/|/Volumes/|[A-Za-z]:\\+Users\\|"~/|/tmp/)' -- . ':!uv.lock' ':!.agents'`
+- `git grep -n -I -E '(/Users/|/home/|/Volumes/|[A-Za-z]:\\+Users\\|~/|/tmp/)' -- . ':!uv.lock' ':!.agents'`

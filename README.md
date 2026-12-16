@@ -2,7 +2,7 @@
 
 Cell Painting of patient-derived single ventricle cardiac fibroblasts.
 
-See [PROJECT_CARD.md](PROJECT_CARD.md) for the project summary (design, samples, imaging, data location, contacts, open questions).
+See [PROJECT_CARD.md](https://github.com/WayScience/single-ventricle-fibroblasts/blob/main/PROJECT_CARD.md) for the project summary (design, samples, imaging, data location, contacts, open questions).
 
 ## Repository layout
 

@@ -64,11 +64,16 @@ def build_platemap(hs: str | Path, out: str | Path = "metadata/pilot") -> None:
 
     Raises:
         SystemExit:
-            If the plates do not all share one layout.
+            If two plates share a name or the plates do not all share one layout.
     """
     hs, out = Path(hs), Path(out)
     folders = sorted(p for p in hs.iterdir() if (p / "assaylayout").is_dir())
-    layouts = {plate_name(f): read_layout(f) for f in folders}
+    layouts: dict[str, dict] = {}
+    for folder in folders:
+        name = plate_name(folder)
+        if name in layouts:
+            raise SystemExit(f"duplicate plate name {name!r} in {folder.name!r}")
+        layouts[name] = read_layout(folder)
     first_name, first = next(iter(layouts.items()))
     for name, layout in layouts.items():
         if layout != first:

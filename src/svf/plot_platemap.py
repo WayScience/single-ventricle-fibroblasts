@@ -73,34 +73,37 @@ def plot_platemap(
     )
 
     fig, (left, right) = plt.subplots(1, 2, figsize=(15, 6.2))
-    draw(left, grid(platemap, "cell_type", types), type_cmap, "Cell type")
-    draw(
-        right,
-        grid(platemap, "cells_per_well", densities),
-        density_cmap,
-        "Seeding density (cells per well)",
-    )
-    left.legend(
-        handles=[Patch(color=type_cmap(i), label=t) for i, t in enumerate(types)],
-        loc="upper center",
-        bbox_to_anchor=(0.5, -0.02),
-        ncol=6,
-        fontsize=7,
-        frameon=False,
-    )
-    right.legend(
-        handles=[
-            Patch(color=density_cmap(i), label=f"{d:,}")
-            for i, d in enumerate(densities)
-        ]
-        + [Patch(color="#dddddd", label="no cells")],
-        loc="upper center",
-        bbox_to_anchor=(0.5, -0.02),
-        ncol=5,
-        fontsize=8,
-        frameon=False,
-    )
-    fig.suptitle(title, fontsize=12, y=0.99)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out, dpi=200, bbox_inches="tight")
+    try:
+        draw(left, grid(platemap, "cell_type", types), type_cmap, "Cell type")
+        draw(
+            right,
+            grid(platemap, "cells_per_well", densities),
+            density_cmap,
+            "Seeding density (cells per well)",
+        )
+        left.legend(
+            handles=[Patch(color=type_cmap(i), label=t) for i, t in enumerate(types)],
+            loc="upper center",
+            bbox_to_anchor=(0.5, -0.02),
+            ncol=6,
+            fontsize=7,
+            frameon=False,
+        )
+        right.legend(
+            handles=[
+                Patch(color=density_cmap(i), label=f"{d:,}")
+                for i, d in enumerate(densities)
+            ]
+            + [Patch(color="#dddddd", label="no cells")],
+            loc="upper center",
+            bbox_to_anchor=(0.5, -0.02),
+            ncol=5,
+            fontsize=8,
+            frameon=False,
+        )
+        fig.suptitle(title, fontsize=12, y=0.99)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(out, dpi=200, bbox_inches="tight")
+    finally:
+        plt.close(fig)
     print(f"wrote {out}")

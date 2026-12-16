@@ -58,3 +58,12 @@ def test_build_platemap_layouts_differ(hs_folder: Path, tmp_path: Path) -> None:
     make_plate(hs_folder, "folder-3", "plate 24h P3", [*WELLS[:-1], (16, 24, "x", "1")])
     with pytest.raises(SystemExit, match="differs"):
         build_platemap(hs=hs_folder, out=tmp_path / "out")
+
+
+def test_build_platemap_duplicate_names(hs_folder: Path, tmp_path: Path) -> None:
+    """
+    Two plates with the same name are rejected, even with identical layouts.
+    """
+    make_plate(hs_folder, "folder-3", "plate 24h P1", WELLS)
+    with pytest.raises(SystemExit, match="duplicate"):
+        build_platemap(hs=hs_folder, out=tmp_path / "out")
