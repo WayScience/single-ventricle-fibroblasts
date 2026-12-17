@@ -25,8 +25,8 @@ Prefer one-command local pipelines and CI parity so contributors can validate ch
 ## Change checklist
 
 1. Update `pyproject.toml` Poe tasks when checks change.
-1. Keep GitHub Actions and local tasks aligned.
-1. Verify full local pipeline before completion.
+2. Keep GitHub Actions and local tasks aligned.
+3. Verify full local pipeline before completion.
 
 ## Verification
 

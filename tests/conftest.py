@@ -26,10 +26,10 @@ LAYOUT_XML = """<?xml version="1.0" encoding="utf-8"?>
 
 # (row, col, cell type, cells per well) for a few wells of the 16 x 24 plate
 WELLS = [
-    (1, 1, "type A", "750"),
-    (1, 2, "type B", "750"),
-    (2, 2, "type B", "1500"),
-    (16, 24, "type A", "1500"),
+    (1, 1, "S1 RV", "750"),
+    (1, 2, "S2 LV", "750"),
+    (2, 2, "S2 LV", "1500"),
+    (16, 24, "S1 RV", "1500"),
 ]
 
 
@@ -62,5 +62,5 @@ def hs_folder(tmp_path: Path) -> Path:
     """
     hs = tmp_path / "hs"
     make_plate(hs, "folder-1", "plate 24h P1", WELLS)
-    make_plate(hs, "folder-2", "plate 24h P2", WELLS)
+    make_plate(hs, "folder-2", "plate 48h P2", WELLS)
     return hs

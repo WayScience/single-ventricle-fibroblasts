@@ -27,14 +27,14 @@ This repository includes local agent guidance in `.agents/skills/`.
 ## Default execution order
 
 1. Apply `test-driven-development` when behavior changes.
-1. Apply `incremental-implementation` for multi-file or higher-risk changes.
-1. Apply `code-review-and-quality` as the final quality gate before completion.
-1. Apply `ci-cd-and-automation` when changing checks, tasks, or pipelines.
-1. Apply `privacy-and-licensing` when adding dependencies, datasets, models, external services, or publishing project outputs.
-1. Apply `debugging-and-error-recovery` when tests, CI, or runtime behavior fails unexpectedly.
-1. Optionally apply `learning-opportunities` for 10-15 minute learning exercises after design-heavy work.
-1. Apply `simple-english` when writing or rewriting documentation, READMEs, error messages, or other user-facing text.
-1. Apply `caveman` for token-efficient chat replies. Do not use it for persisted project text unless requested.
+2. Apply `incremental-implementation` for multi-file or higher-risk changes.
+3. Apply `code-review-and-quality` as the final quality gate before completion.
+4. Apply `ci-cd-and-automation` when changing checks, tasks, or pipelines.
+5. Apply `privacy-and-licensing` when adding dependencies, datasets, models, external services, or publishing project outputs.
+6. Apply `debugging-and-error-recovery` when tests, CI, or runtime behavior fails unexpectedly.
+7. Optionally apply `learning-opportunities` for 10-15 minute learning exercises after design-heavy work.
+8. Apply `simple-english` when writing or rewriting documentation, READMEs, error messages, or other user-facing text.
+9. Apply `caveman` for token-efficient chat replies. Do not use it for persisted project text unless requested.
 
 ## Local commands
 

@@ -23,7 +23,7 @@ We use [pytest](https://docs.pytest.org/) for testing and [GitHub actions](https
 Perform the following steps to setup a Python development environment.
 
 1. [Install Python](https://www.python.org/downloads/) (we recommend using [`pyenv`](https://github.com/pyenv/pyenv) or similar)
-1. [Install uv](https://docs.astral.sh/uv/getting-started/installation/)
+2. [Install uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 ### Linting
 
@@ -38,6 +38,14 @@ After [installing pre-commit](https://pre-commit.com/#installation) within your 
 
 We use these same checks within our automated tests which are managed by [GitHub Actions workflows](https://docs.github.com/en/actions/using-workflows).
 These automated tests generally must pass in order to merge work into this repository.
+
+### Code layout
+
+The project runs as a Python package (`src/svf`).
+Every helper function lives in the package, in a module whose name says what it does, so each function has a meaningful namespace (for example `svf.build_platemap`).
+Each function has tests in `tests/`.
+Do not define helper functions in scripts or notebooks.
+Analysis notebooks, if used, import and call the package.
 
 ### Testing
 
@@ -58,7 +66,7 @@ We welcome anyone to use [GitHub issues](https://docs.github.com/en/issues/track
 Specifically, there are several ways to suggest or make changes to this repository:
 
 1. Open a GitHub issue: https://github.com/WayScience/single-ventricle-fibroblasts/issues
-1. Create a pull request from a forked branch of the repository
+2. Create a pull request from a forked branch of the repository
 
 ### Creating a pull request
 
@@ -73,9 +81,9 @@ The content and description of your pull request are directly related to the spe
 To ensure an efficient review process please perform the following steps:
 
 1. Follow all instructions in the [pull request template](https://github.com/WayScience/single-ventricle-fibroblasts/blob/main/.github/PULL_REQUEST_TEMPLATE.md)
-1. Triple check that your pull request is adding _one_ specific feature or additional group of content.
+2. Triple check that your pull request is adding _one_ specific feature or additional group of content.
    Small, bite-sized pull requests move so much faster than large pull requests.
-1. After submitting your pull request, ensure that your contribution passes all status checks (e.g. passes all tests)
+3. After submitting your pull request, ensure that your contribution passes all status checks (e.g. passes all tests)
 
 Pull request review and approval is required by at least one project maintainer to merge.
 We will do our best to review the code addition in a timely fashion.
@@ -104,10 +112,10 @@ Notes about [semantic version](https://en.wikipedia.org/wiki/Software_versioning
 Release git tags are automatically applied through [GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) and related inferred changes from [`release-drafter`](https://github.com/release-drafter/release-drafter).
 
 1. Open a pull request and use a repository label for `release-<semver release type>` to label the pull request for visibility with [`release-drafter`](https://github.com/release-drafter/release-drafter).
-1. On merging the pull request for the release, a [GitHub Actions workflow](https://docs.github.com/en/actions/using-workflows) defined in `draft-release.yml` leveraging [`release-drafter`](https://github.com/release-drafter/release-drafter) will draft a release for maintainers.
-1. The draft GitHub release will include a version tag based on the GitHub PR label applied and `release-drafter`.
-1. Make modifications as necessary to the draft GitHub release, then publish the release (the draft release does not normally need additional modifications).
-1. Publishing the release creates the version tag, which `setuptools-scm` uses as the package version.
+2. On merging the pull request for the release, a [GitHub Actions workflow](https://docs.github.com/en/actions/using-workflows) defined in `draft-release.yml` leveraging [`release-drafter`](https://github.com/release-drafter/release-drafter) will draft a release for maintainers.
+3. The draft GitHub release will include a version tag based on the GitHub PR label applied and `release-drafter`.
+4. Make modifications as necessary to the draft GitHub release, then publish the release (the draft release does not normally need additional modifications).
+5. Publishing the release creates the version tag, which `setuptools-scm` uses as the package version.
    This repository has no PyPI publishing workflow, so the package is not uploaded to PyPI automatically.
 
 ## Documentation

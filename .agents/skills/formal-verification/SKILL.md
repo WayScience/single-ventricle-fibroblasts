@@ -12,14 +12,14 @@ Improve research software correctness through small, independently checked prope
 ## Process
 
 1. Inspect production code and existing tests.
-1. Identify high-risk invariants: indexing, identity, schema, dimensions, numeric boundaries, and transformations.
-1. Select the smallest useful property that existing tests do not establish.
-1. Use Hypothesis for concrete Python examples, including arrays, dataframes, and numerical behavior.
-1. Use CrossHair for supported pure Python production functions with precise contracts.
-1. Use Kani harnesses that call actual Rust production functions.
-1. Consider Nagini or Verus only when stronger proofs justify the maintenance cost.
-1. Keep existing pytest and cargo test workflows intact.
-1. Record the property, tool version, date, result, assumptions, bounds, and gaps in `verification/README.md`.
+2. Identify high-risk invariants: indexing, identity, schema, dimensions, numeric boundaries, and transformations.
+3. Select the smallest useful property that existing tests do not establish.
+4. Use Hypothesis for concrete Python examples, including arrays, dataframes, and numerical behavior.
+5. Use CrossHair for supported pure Python production functions with precise contracts.
+6. Use Kani harnesses that call actual Rust production functions.
+7. Consider Nagini or Verus only when stronger proofs justify the maintenance cost.
+8. Keep existing pytest and cargo test workflows intact.
+9. Record the property, tool version, date, result, assumptions, bounds, and gaps in `verification/README.md`.
 
 ## Tool selection
 

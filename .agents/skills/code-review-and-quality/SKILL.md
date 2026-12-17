@@ -12,10 +12,10 @@ Every non-trivial change should be reviewed across correctness, readability, arc
 ## Five-axis review
 
 1. Correctness: does behavior match requirements and edge cases?
-1. Readability: is intent clear and maintainable?
-1. Architecture: are boundaries and abstractions appropriate?
-1. Security: are inputs validated and risky paths handled safely?
-1. Performance: any obvious regressions or expensive paths?
+2. Readability: is intent clear and maintainable?
+3. Architecture: are boundaries and abstractions appropriate?
+4. Security: are inputs validated and risky paths handled safely?
+5. Performance: any obvious regressions or expensive paths?
 
 ## Rules
 
@@ -23,6 +23,16 @@ Every non-trivial change should be reviewed across correctness, readability, arc
 - Keep feedback actionable and specific.
 - Prefer smaller, reviewable changes over large diffs.
 - Approve when the change clearly improves code health, even if not perfect.
+
+## Code layout
+
+- Put every helper function in the package (`src/<package>/<module>.py`), not in a script or notebook.
+- Name modules for what they do, so each function has a meaningful namespace, and give each function tests.
+- Notebooks import and call the package.
+
+## Documentation
+
+- Write Markdown (README, docs, project card) with one sentence per line, so reviews and diffs point at single sentences.
 
 ## Portable paths
 

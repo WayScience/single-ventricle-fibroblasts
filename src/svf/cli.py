@@ -30,6 +30,7 @@ class SvfCLI:
         self,
         csv: str = "metadata/pilot/platemap.csv",
         out: str = "metadata/pilot/platemap.png",
+        columns: str = "sample_id,ventricle,cells_per_well",
     ) -> None:
         """
         CLI interface for plot_platemap.
@@ -41,8 +42,11 @@ class SvfCLI:
             out (str):
                 Output image.
                 Defaults to 'metadata/pilot/platemap.png'.
+            columns (str):
+                Comma-separated platemap columns to draw, one panel each.
+                Defaults to 'sample_id,ventricle,cells_per_well'.
         """
-        plot_platemap(csv=csv, out=out)
+        plot_platemap(csv=csv, out=out, columns=columns.split(","))
 
 
 def trigger() -> None:
