@@ -1,0 +1,11 @@
+name: Open a GitHub issue
+description: Share an idea, question or problem.
+
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What is your idea or problem?
+      description: What would you like to see, and what is the context?
+    validations:
+      required: true

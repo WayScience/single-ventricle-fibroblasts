@@ -1,0 +1,3 @@
+[codespell]
+# SOM is the School of Medicine abbreviation (e.g. in storage paths)
+ignore-words-list = som
